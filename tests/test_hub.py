@@ -22,7 +22,9 @@ class Hub(unittest.TestCase):
             patch.dict(
                 os.environ,
                 CIH_DB=str(Path(tmp.name) / "test.db"),
+                CIH_DEMO="1",
                 CIH_EMPTY="",
+                CIH_SCAN="",
                 CIH_OLLAMA_MODEL="",
             )
         )

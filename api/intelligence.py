@@ -12,7 +12,7 @@ BOOK = {
         "The parties will confirm scope and deliverables in writing.",
     ),
     "Payment": (
-        "payment payments pay payable invoice invoices fees pricing price cost compensation billing",
+        "payment payments invoicing bill pay payable invoice invoices fees pricing price cost compensation billing",
         "Invoices are payable within 30 days.",
     ),
     "Term": (
@@ -24,7 +24,7 @@ BOOK = {
         "Renewal requires written mutual consent.",
     ),
     "Termination": (
-        "termination terminate cancel cancellation exit ending breach",
+        "termination terminated terminate cancel cancellation exit ending breach",
         "Either party may terminate on 30 days written notice.",
     ),
     "Confidentiality": (
@@ -44,7 +44,7 @@ BOOK = {
         "Services must conform to the agreed specifications.",
     ),
     "Indemnity": (
-        "indemnity indemnification indemnify indemnities harmless",
+        "indemnity indemnifies indemnification indemnify indemnities harmless",
         "Indemnity is limited to third-party claims.",
     ),
     "Liability": (
@@ -170,7 +170,7 @@ def passages(pages):
                     yield dict(page=i, section=f"{j}.{k // 900 + 1}", quote=quote)
 
 
-def analyze(chunks, kind):
+def analyze(chunks, kind, book=None):
     required = (
         ["Confidentiality", "Term", "Governing law"]
         if kind == "NDA"
@@ -187,10 +187,10 @@ def analyze(chunks, kind):
         if re.fullmatch(r"\d+[.)] [A-Za-z ]{1,26}", q) and len(q.split()) <= 4:
             continue
         if re.search(
-            r"\b(must|shall|will|payable|required to|responsible for)\b",
+            r"\b(must|shall|will|payable|required to|responsible for|agrees? to|undertakes? to|(?:are|is) due)\b",
             q,
             re.IGNORECASE,
-        ):
+        ) and not re.search(r"\b(?:will|shall) (?:not )?be liable\b", q, re.I):
             obligations.append(p)
         if re.search("expiry date|end date", q, re.IGNORECASE):
             dates.update(re.findall(r"\d{4}-\d\d-\d\d", q))
@@ -198,7 +198,7 @@ def analyze(chunks, kind):
             if t == "Payment" and q.lower().startswith("liability"):
                 continue
             seen.add(t)
-            same = BOOK[t][1].casefold() in q.casefold()
+            same = (book[t] if book else BOOK[t][1]).casefold() in q.casefold()
             clauses.append(dict(**p, topic=t, match=same))
             if t == "Liability":
                 caps.update(

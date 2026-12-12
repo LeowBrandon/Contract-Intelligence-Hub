@@ -44,11 +44,15 @@ const inputs = [
 export function Editor({
   record,
   draft,
+  policy,
+  law,
   user,
   done,
 }: {
   record?: Agreement;
   draft?: boolean;
+  policy?: number;
+  law?: string;
   user: string;
   done: (c: Agreement) => void;
 }) {
@@ -64,7 +68,7 @@ export function Editor({
               unit: "Technology",
               classification: "Internal",
               digitisation: "Born digital",
-              law: draft ? "Malaysia" : "",
+              law: draft ? law?.slice(0, 250) || "" : "",
             } as Record<string, string>
           )[k] ??
           "",
@@ -163,8 +167,9 @@ export function Editor({
       )}
       {draft && (
         <div className="hint">
-          Sample {meta.kind} template v1 · Unverified. Uses Malaysian law and
-          sample positions. Review all terms before reuse.
+          {meta.kind} template ·{" "}
+          {policy ? "Approved playbook v" + policy : "Unverified sample"}.
+          Review all terms before reuse.
         </div>
       )}
       <div className="fields">

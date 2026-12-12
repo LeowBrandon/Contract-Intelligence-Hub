@@ -33,10 +33,13 @@ def exercise(url):
         tab.get_by_label("Filter register").fill("Stripe")
         expect(tab.locator("tbody tr")).to_have_count(2)
         tab.set_viewport_size(dict(width=1440, height=1024))
-        click("Ask assistant")
+        click("AI agent")
         click("What liability cap was agreed with Linear?")
-        expect(tab.locator(".assistant .hint")).to_contain_text("MYR 24,000")
+        expect(tab.locator(".response .answer")).to_contain_text("MYR 24,000")
         snap("assistant")
+        tab.set_viewport_size(dict(width=390, height=844))
+        snap("mobile-agent")
+        tab.set_viewport_size(dict(width=1440, height=1024))
         tab.locator(".result").first.click()
         expect(tab.locator("mark")).to_contain_text("24,000")
         snap("review")
@@ -46,7 +49,26 @@ def exercise(url):
         tab.get_by_label("Version", exact=True).select_option("1")
         expect(tab.locator(".paper")).to_contain_text("12,000")
         click("Back")
-        expect(tab.locator(".assistant .hint")).to_contain_text("24,000")
+        expect(tab.locator(".response .answer")).to_contain_text("24,000")
+        click("Confirm task")
+        expect(tab.get_by_text("Saved to Review queue")).to_be_visible()
+        tab.get_by_role("button", name="Review queue").click()
+        expect(tab.locator(".task-list")).to_contain_text("Verify the cited provision")
+        click("Complete")
+        click("AI agent")
+        click("Compare versions")
+        expect(tab.locator(".response")).to_contain_text("12,000")
+        snap("comparison")
+        click("Evaluation")
+        expect(tab.get_by_text("Retrieval quality")).to_be_visible()
+        snap("evaluation")
+        click("Challenge · first run")
+        expect(tab.get_by_text("What is the monthly rent amount?")).to_be_visible()
+        click("Playbook")
+        click("Revise positions")
+        tab.get_by_label("Approval evidence").fill("Fictional test evidence")
+        click("Approve playbook v1")
+        expect(tab.get_by_text("Approved v1", exact=False).first).to_be_visible()
         click("Overview")
         click("New agreement")
         tab.get_by_label("Choose file").set_input_files(
@@ -108,13 +130,15 @@ if __name__ == "__main__":
             env=dict(
                 os.environ,
                 CIH_DB=temp + "/demo.db",
+                CIH_DEMO="1",
                 CIH_EMPTY="",
+                CIH_SCAN="",
                 CIH_PASSWORDS="{}",
                 CIH_OLLAMA_MODEL="",
             ),
         )
         try:
-            for _ in range(80):
+            for _ in range(200):
                 try:
                     with urllib.request.urlopen(url + "/api/session", timeout=1):
                         break

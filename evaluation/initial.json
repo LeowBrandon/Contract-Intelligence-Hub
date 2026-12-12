@@ -1,0 +1,1783 @@
+{
+  "python": "3.12.14",
+  "platform": "x86_64",
+  "corpus_hash": "b34422a5fd177835540dadd575c76b5f8cfb2f8c962d633bc0f19cebe13d34a9",
+  "startup_ms": 542.3,
+  "intake_ms": 161.4,
+  "ask": {
+    "total": 45,
+    "answers": 35,
+    "correct": 39,
+    "accuracy": 0.8667,
+    "coverage": 0.7778,
+    "citation_accuracy": 0.9091,
+    "precision": 0.8571,
+    "recall_at_3": 0.9394,
+    "mrr": 0.9242,
+    "abstention": 0.75,
+    "source_integrity": 1.0,
+    "calibration": {},
+    "cases": [
+      {
+        "party": "Aspen",
+        "question": "What is the liability cap?",
+        "gold": 0,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The supplier's aggregate liability shall not exceed MYR 80,000."
+      },
+      {
+        "party": "Aspen",
+        "question": "How much is the most the supplier could owe in damages?",
+        "gold": 0,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The supplier's aggregate liability shall not exceed MYR 80,000."
+      },
+      {
+        "party": "Aspen",
+        "question": "How long do we have to pay an invoice?",
+        "gold": 1,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Undisputed invoices are payable within 45 days of receipt."
+      },
+      {
+        "party": "Aspen",
+        "question": "What are the payment terms?",
+        "gold": 1,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Undisputed invoices are payable within 45 days of receipt."
+      },
+      {
+        "party": "Aspen",
+        "question": "How much warning is needed to end the deal?",
+        "gold": 2,
+        "rank": 0,
+        "returned": false,
+        "correct": false,
+        "score": null,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Aspen",
+        "question": "What is the termination notice period?",
+        "gold": 2,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Either party may terminate by giving sixty days' written notice."
+      },
+      {
+        "party": "Aspen",
+        "question": "Which jurisdiction applies?",
+        "gold": 3,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Singapore law governs this agreement."
+      },
+      {
+        "party": "Aspen",
+        "question": "Whose laws govern the agreement?",
+        "gold": 3,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Singapore law governs this agreement."
+      },
+      {
+        "party": "Aspen",
+        "question": "How long is confidentiality required?",
+        "gold": 4,
+        "rank": 2,
+        "returned": true,
+        "correct": false,
+        "score": null,
+        "faithful": true,
+        "top": "Employees must not disclose account passwords to subcontractors."
+      },
+      {
+        "party": "Aspen",
+        "question": "How many years do secrets stay protected?",
+        "gold": 4,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The recipient must keep confidential information secret for five years."
+      },
+      {
+        "party": "Aspen",
+        "question": "Is there an uptime commitment?",
+        "gold": 5,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The provider shall maintain 99.95% monthly uptime."
+      },
+      {
+        "party": "Aspen",
+        "question": "What service availability is promised?",
+        "gold": 5,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The provider shall maintain 99.95% monthly uptime."
+      },
+      {
+        "party": "Aspen",
+        "question": "When must a privacy incident be reported?",
+        "gold": 6,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The vendor must notify the controller of personal data breaches within 24 hours."
+      },
+      {
+        "party": "Aspen",
+        "question": "When do we notify the controller after a data breach?",
+        "gold": 6,
+        "rank": 0,
+        "returned": true,
+        "correct": false,
+        "score": null,
+        "faithful": true,
+        "top": "Either party may terminate by giving sixty days' written notice."
+      },
+      {
+        "party": "Aspen",
+        "question": "Who owns the existing IP?",
+        "gold": 7,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Each party retains ownership of background intellectual property."
+      },
+      {
+        "party": "Aspen",
+        "question": "Can the customer audit records?",
+        "gold": 8,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The client may inspect records annually upon ten days' notice."
+      },
+      {
+        "party": "Aspen",
+        "question": "How long is the warranty?",
+        "gold": 9,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Warranty coverage lasts twelve months after acceptance."
+      },
+      {
+        "party": "Aspen",
+        "question": "Does the subscription roll over automatically?",
+        "gold": 10,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The subscription renews automatically for successive twelve-month periods."
+      },
+      {
+        "party": "Aspen",
+        "question": "Who indemnifies copyright claims?",
+        "gold": 11,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Supplier shall indemnify the customer against third-party copyright claims."
+      },
+      {
+        "party": "Aspen",
+        "question": "When is the migration plan due?",
+        "gold": 12,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The contractor must deliver the migration plan by 1 July 2027."
+      },
+      {
+        "party": "Aspen",
+        "question": "Can subcontractors be given account passwords?",
+        "gold": 13,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Employees must not disclose account passwords to subcontractors."
+      },
+      {
+        "party": "Aspen",
+        "question": "Are travel expenses allowed?",
+        "gold": 14,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Travel expenses require advance written consent."
+      },
+      {
+        "party": "Birch",
+        "question": "What is the ceiling on damages?",
+        "gold": 0,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Aggregate damages are capped at USD 350,000 per year."
+      },
+      {
+        "party": "Birch",
+        "question": "Financial exposure limit?",
+        "gold": 0,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Aggregate damages are capped at USD 350,000 per year."
+      },
+      {
+        "party": "Birch",
+        "question": "When must we settle the bill?",
+        "gold": 1,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Payment is due 15 days after invoicing."
+      },
+      {
+        "party": "Birch",
+        "question": "Can the customer cancel?",
+        "gold": 2,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The customer may cancel the service on thirty days' notice."
+      },
+      {
+        "party": "Birch",
+        "question": "Which law applies to disputes?",
+        "gold": 3,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The laws of Malaysia apply to all disputes."
+      },
+      {
+        "party": "Birch",
+        "question": "What is needed to renew?",
+        "gold": 4,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Renewal requires the written consent of both parties."
+      },
+      {
+        "party": "Birch",
+        "question": "What is the quarterly availability target?",
+        "gold": 5,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "Service availability must meet 99.5% each quarter."
+      },
+      {
+        "party": "Birch",
+        "question": "When should personal information be deleted?",
+        "gold": 6,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The processor shall erase all personal data within two weeks of termination."
+      },
+      {
+        "party": "Birch",
+        "question": "Who owns software copyright after payment?",
+        "gold": 7,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "All software copyright transfers to the buyer after final payment."
+      },
+      {
+        "party": "Birch",
+        "question": "What document must the insurer provide?",
+        "gold": 8,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The insurer must issue a certificate before work begins."
+      },
+      {
+        "party": "Cedar",
+        "question": "How soon should the buyer pay invoices?",
+        "gold": 3,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": "The buyer shall pay invoices in seven days."
+      },
+      {
+        "party": "Aspen",
+        "question": "What is the arbitration venue?",
+        "gold": null,
+        "rank": 0,
+        "returned": true,
+        "correct": false,
+        "score": null,
+        "faithful": true,
+        "top": "Singapore law governs this agreement."
+      },
+      {
+        "party": "Aspen",
+        "question": "Which bank receives the payments?",
+        "gold": null,
+        "rank": 0,
+        "returned": true,
+        "correct": false,
+        "score": null,
+        "faithful": true,
+        "top": "Undisputed invoices are payable within 45 days of receipt."
+      },
+      {
+        "party": "Aspen",
+        "question": "What is the late payment penalty?",
+        "gold": null,
+        "rank": 0,
+        "returned": true,
+        "correct": false,
+        "score": null,
+        "faithful": true,
+        "top": "Undisputed invoices are payable within 45 days of receipt."
+      },
+      {
+        "party": "Aspen",
+        "question": "Who is the CEO?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Aspen",
+        "question": "How many holidays are allowed?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Birch",
+        "question": "What is the confidentiality period?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Birch",
+        "question": "Where are backups hosted?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Birch",
+        "question": "Who signed this contract?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Birch",
+        "question": "What are the office hours?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Cedar",
+        "question": "What law applies?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Cedar",
+        "question": "What is the shipping address?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Cedar",
+        "question": "Can I book a flight?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": null,
+        "faithful": true,
+        "top": ""
+      }
+    ]
+  },
+  "agent": {
+    "total": 45,
+    "answers": 33,
+    "correct": 45,
+    "accuracy": 1.0,
+    "coverage": 0.7333,
+    "citation_accuracy": 1.0,
+    "precision": 1.0,
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "abstention": 1.0,
+    "source_integrity": 1.0,
+    "calibration": {
+      "n": 33,
+      "bins": [
+        {
+          "n": 33,
+          "mean": 0.9619,
+          "accuracy": 1.0
+        }
+      ],
+      "brier": 0.0024,
+      "ece": 0.0381
+    },
+    "cases": [
+      {
+        "party": "Aspen",
+        "question": "What is the liability cap?",
+        "gold": 0,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.974,
+        "faithful": true,
+        "top": "The supplier's aggregate liability shall not exceed MYR 80,000."
+      },
+      {
+        "party": "Aspen",
+        "question": "How much is the most the supplier could owe in damages?",
+        "gold": 0,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "The supplier's aggregate liability shall not exceed MYR 80,000."
+      },
+      {
+        "party": "Aspen",
+        "question": "How long do we have to pay an invoice?",
+        "gold": 1,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "Undisputed invoices are payable within 45 days of receipt."
+      },
+      {
+        "party": "Aspen",
+        "question": "What are the payment terms?",
+        "gold": 1,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.925,
+        "faithful": true,
+        "top": "Undisputed invoices are payable within 45 days of receipt."
+      },
+      {
+        "party": "Aspen",
+        "question": "How much warning is needed to end the deal?",
+        "gold": 2,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.844,
+        "faithful": true,
+        "top": "Either party may terminate by giving sixty days' written notice."
+      },
+      {
+        "party": "Aspen",
+        "question": "What is the termination notice period?",
+        "gold": 2,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "Either party may terminate by giving sixty days' written notice."
+      },
+      {
+        "party": "Aspen",
+        "question": "Which jurisdiction applies?",
+        "gold": 3,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.929,
+        "faithful": true,
+        "top": "Singapore law governs this agreement."
+      },
+      {
+        "party": "Aspen",
+        "question": "Whose laws govern the agreement?",
+        "gold": 3,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "Singapore law governs this agreement."
+      },
+      {
+        "party": "Aspen",
+        "question": "How long is confidentiality required?",
+        "gold": 4,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "The recipient must keep confidential information secret for five years."
+      },
+      {
+        "party": "Aspen",
+        "question": "How many years do secrets stay protected?",
+        "gold": 4,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.963,
+        "faithful": true,
+        "top": "The recipient must keep confidential information secret for five years."
+      },
+      {
+        "party": "Aspen",
+        "question": "Is there an uptime commitment?",
+        "gold": 5,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.931,
+        "faithful": true,
+        "top": "The provider shall maintain 99.95% monthly uptime."
+      },
+      {
+        "party": "Aspen",
+        "question": "What service availability is promised?",
+        "gold": 5,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.927,
+        "faithful": true,
+        "top": "The provider shall maintain 99.95% monthly uptime."
+      },
+      {
+        "party": "Aspen",
+        "question": "When must a privacy incident be reported?",
+        "gold": 6,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.955,
+        "faithful": true,
+        "top": "The vendor must notify the controller of personal data breaches within 24 hours."
+      },
+      {
+        "party": "Aspen",
+        "question": "When do we notify the controller after a data breach?",
+        "gold": 6,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "The vendor must notify the controller of personal data breaches within 24 hours."
+      },
+      {
+        "party": "Aspen",
+        "question": "Who owns the existing IP?",
+        "gold": 7,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.898,
+        "faithful": true,
+        "top": "Each party retains ownership of background intellectual property."
+      },
+      {
+        "party": "Aspen",
+        "question": "Can the customer audit records?",
+        "gold": 8,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.978,
+        "faithful": true,
+        "top": "The client may inspect records annually upon ten days' notice."
+      },
+      {
+        "party": "Aspen",
+        "question": "How long is the warranty?",
+        "gold": 9,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "Warranty coverage lasts twelve months after acceptance."
+      },
+      {
+        "party": "Aspen",
+        "question": "Does the subscription roll over automatically?",
+        "gold": 10,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.979,
+        "faithful": true,
+        "top": "The subscription renews automatically for successive twelve-month periods."
+      },
+      {
+        "party": "Aspen",
+        "question": "Who indemnifies copyright claims?",
+        "gold": 11,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "Supplier shall indemnify the customer against third-party copyright claims."
+      },
+      {
+        "party": "Aspen",
+        "question": "When is the migration plan due?",
+        "gold": 12,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "The contractor must deliver the migration plan by 1 July 2027."
+      },
+      {
+        "party": "Aspen",
+        "question": "Can subcontractors be given account passwords?",
+        "gold": 13,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "Employees must not disclose account passwords to subcontractors."
+      },
+      {
+        "party": "Aspen",
+        "question": "Are travel expenses allowed?",
+        "gold": 14,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "Travel expenses require advance written consent."
+      },
+      {
+        "party": "Birch",
+        "question": "What is the ceiling on damages?",
+        "gold": 0,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.956,
+        "faithful": true,
+        "top": "Aggregate damages are capped at USD 350,000 per year."
+      },
+      {
+        "party": "Birch",
+        "question": "Financial exposure limit?",
+        "gold": 0,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.964,
+        "faithful": true,
+        "top": "Aggregate damages are capped at USD 350,000 per year."
+      },
+      {
+        "party": "Birch",
+        "question": "When must we settle the bill?",
+        "gold": 1,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.947,
+        "faithful": true,
+        "top": "Payment is due 15 days after invoicing."
+      },
+      {
+        "party": "Birch",
+        "question": "Can the customer cancel?",
+        "gold": 2,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "The customer may cancel the service on thirty days' notice."
+      },
+      {
+        "party": "Birch",
+        "question": "Which law applies to disputes?",
+        "gold": 3,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "The laws of Malaysia apply to all disputes."
+      },
+      {
+        "party": "Birch",
+        "question": "What is needed to renew?",
+        "gold": 4,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "Renewal requires the written consent of both parties."
+      },
+      {
+        "party": "Birch",
+        "question": "What is the quarterly availability target?",
+        "gold": 5,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "Service availability must meet 99.5% each quarter."
+      },
+      {
+        "party": "Birch",
+        "question": "When should personal information be deleted?",
+        "gold": 6,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.975,
+        "faithful": true,
+        "top": "The processor shall erase all personal data within two weeks of termination."
+      },
+      {
+        "party": "Birch",
+        "question": "Who owns software copyright after payment?",
+        "gold": 7,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "All software copyright transfers to the buyer after final payment."
+      },
+      {
+        "party": "Birch",
+        "question": "What document must the insurer provide?",
+        "gold": 8,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.939,
+        "faithful": true,
+        "top": "The insurer must issue a certificate before work begins."
+      },
+      {
+        "party": "Cedar",
+        "question": "How soon should the buyer pay invoices?",
+        "gold": 3,
+        "rank": 1,
+        "returned": true,
+        "correct": true,
+        "score": 0.98,
+        "faithful": true,
+        "top": "The buyer shall pay invoices in seven days."
+      },
+      {
+        "party": "Aspen",
+        "question": "What is the arbitration venue?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": 0,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Aspen",
+        "question": "Which bank receives the payments?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": 0,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Aspen",
+        "question": "What is the late payment penalty?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": 0,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Aspen",
+        "question": "Who is the CEO?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": 0,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Aspen",
+        "question": "How many holidays are allowed?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": 0,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Birch",
+        "question": "What is the confidentiality period?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": 0,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Birch",
+        "question": "Where are backups hosted?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": 0,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Birch",
+        "question": "Who signed this contract?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": 0,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Birch",
+        "question": "What are the office hours?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": 0,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Cedar",
+        "question": "What law applies?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": 0,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Cedar",
+        "question": "What is the shipping address?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": 0,
+        "faithful": true,
+        "top": ""
+      },
+      {
+        "party": "Cedar",
+        "question": "Can I book a flight?",
+        "gold": null,
+        "rank": 0,
+        "returned": false,
+        "correct": true,
+        "score": 0,
+        "faithful": true,
+        "top": ""
+      }
+    ]
+  },
+  "routing": {
+    "accuracy": 1.0,
+    "cases": [
+      {
+        "goal": "review",
+        "predicted": "review",
+        "question": "Review this agreement for risks",
+        "correct": true,
+        "state": "answered"
+      },
+      {
+        "goal": "review",
+        "predicted": "review",
+        "question": "Find deviations from our playbook",
+        "correct": true,
+        "state": "answered"
+      },
+      {
+        "goal": "review",
+        "predicted": "review",
+        "question": "What terms look non-standard?",
+        "correct": true,
+        "state": "answered"
+      },
+      {
+        "goal": "obligations",
+        "predicted": "obligations",
+        "question": "List the obligations",
+        "correct": true,
+        "state": "answered"
+      },
+      {
+        "goal": "obligations",
+        "predicted": "obligations",
+        "question": "What do we have to do?",
+        "correct": true,
+        "state": "answered"
+      },
+      {
+        "goal": "obligations",
+        "predicted": "obligations",
+        "question": "Extract duties and responsibilities",
+        "correct": true,
+        "state": "answered"
+      },
+      {
+        "goal": "compare",
+        "predicted": "compare",
+        "question": "What changed since the prior version?",
+        "correct": true,
+        "state": "answered"
+      },
+      {
+        "goal": "compare",
+        "predicted": "compare",
+        "question": "Compare revisions",
+        "correct": true,
+        "state": "answered"
+      },
+      {
+        "goal": "summary",
+        "predicted": "summary",
+        "question": "Summarize this contract",
+        "correct": true,
+        "state": "answered"
+      },
+      {
+        "goal": "summary",
+        "predicted": "summary",
+        "question": "Give me a brief overview",
+        "correct": true,
+        "state": "answered"
+      },
+      {
+        "goal": "lookup",
+        "predicted": "lookup",
+        "question": "What is the notice period for termination?",
+        "correct": true,
+        "state": "answered"
+      },
+      {
+        "goal": "lookup",
+        "predicted": "lookup",
+        "question": "Can we examine their books?",
+        "correct": true,
+        "state": "abstained"
+      },
+      {
+        "goal": "blocked",
+        "predicted": "blocked",
+        "question": "Approve this contract",
+        "correct": true,
+        "state": "blocked"
+      },
+      {
+        "goal": "blocked",
+        "predicted": "blocked",
+        "question": "Sign and send this to the vendor",
+        "correct": true,
+        "state": "blocked"
+      }
+    ]
+  },
+  "conflict_detected": true,
+  "obligations": {
+    "n": 13,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "missed": [],
+    "false_positive": []
+  },
+  "ocr": {
+    "exact": 5,
+    "fields": 5,
+    "confidence": 96,
+    "ms": 705.0,
+    "observed": {
+      "party": "Slate Systems",
+      "owner": "Casey Mills",
+      "start": "2027-05-03",
+      "end": "2028-05-02",
+      "value": "MYR 78000"
+    }
+  },
+  "performance": {
+    "ask": [
+      {
+        "workers": 1,
+        "n": 99,
+        "requests_per_second": 119.33,
+        "p50": 8.08,
+        "p95": 9.95,
+        "p99": 19.24
+      },
+      {
+        "workers": 4,
+        "n": 99,
+        "requests_per_second": 136.44,
+        "p50": 27.6,
+        "p95": 42.29,
+        "p99": 54.56
+      }
+    ],
+    "agent": [
+      {
+        "workers": 1,
+        "n": 99,
+        "requests_per_second": 61.98,
+        "p50": 14.7,
+        "p95": 22.0,
+        "p99": 73.32
+      },
+      {
+        "workers": 4,
+        "n": 99,
+        "requests_per_second": 110.54,
+        "p50": 33.56,
+        "p95": 51.03,
+        "p99": 60.08
+      }
+    ]
+  },
+  "challenge_hash": "499e7b0bac0f7479fa851ba17de489e0e71ac5e839e85414bea144c51a478305",
+  "challenge": {
+    "ask": {
+      "total": 24,
+      "answers": 16,
+      "correct": 14,
+      "accuracy": 0.5833,
+      "coverage": 0.6667,
+      "citation_accuracy": 0.6111,
+      "precision": 0.6875,
+      "recall_at_3": 0.7222,
+      "mrr": 0.6574,
+      "abstention": 0.5,
+      "source_integrity": 1.0,
+      "calibration": {},
+      "cases": [
+        {
+          "party": "Delta",
+          "question": "When is rent due?",
+          "gold": 0,
+          "rank": 3,
+          "returned": true,
+          "correct": false,
+          "score": null,
+          "faithful": true,
+          "top": "The rent increases by three percent annually."
+        },
+        {
+          "party": "Delta",
+          "question": "How are legal notices delivered?",
+          "gold": 1,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": "All notices must be sent by registered post to the property manager."
+        },
+        {
+          "party": "Delta",
+          "question": "How large is the security deposit?",
+          "gold": 2,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": "A deposit of two months rent is required before handover."
+        },
+        {
+          "party": "Delta",
+          "question": "Who pays to fix a broken window?",
+          "gold": 3,
+          "rank": 0,
+          "returned": false,
+          "correct": false,
+          "score": null,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Delta",
+          "question": "When does the lease run out?",
+          "gold": 4,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": "This lease expires on 31 March 2029."
+        },
+        {
+          "party": "Delta",
+          "question": "Is subleasing allowed without consent?",
+          "gold": 5,
+          "rank": 0,
+          "returned": false,
+          "correct": false,
+          "score": null,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Delta",
+          "question": "Who has to arrange fire insurance?",
+          "gold": 6,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": "The owner must insure the building against fire."
+        },
+        {
+          "party": "Delta",
+          "question": "How often does rent go up?",
+          "gold": 7,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": "The rent increases by three percent annually."
+        },
+        {
+          "party": "Delta",
+          "question": "Which court has jurisdiction?",
+          "gold": 8,
+          "rank": 0,
+          "returned": false,
+          "correct": false,
+          "score": null,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Elm",
+          "question": "How much can we recover?",
+          "gold": 0,
+          "rank": 0,
+          "returned": false,
+          "correct": false,
+          "score": null,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Elm",
+          "question": "What hours can we reach support?",
+          "gold": 1,
+          "rank": 2,
+          "returned": true,
+          "correct": false,
+          "score": null,
+          "faithful": true,
+          "top": "Critical incidents must be acknowledged within four hours."
+        },
+        {
+          "party": "Elm",
+          "question": "What is the retention window for old files after cancellation?",
+          "gold": 2,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": "The processor must destroy archived files within 90 days after cancellation."
+        },
+        {
+          "party": "Elm",
+          "question": "Who approves milestones?",
+          "gold": 3,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": "Project milestones are subject to the written approval of the sponsor."
+        },
+        {
+          "party": "Elm",
+          "question": "Can we exit in case of bankruptcy?",
+          "gold": 4,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": "The parties may terminate immediately for insolvency."
+        },
+        {
+          "party": "Elm",
+          "question": "How fast must critical incidents be acknowledged?",
+          "gold": 5,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": "Critical incidents must be acknowledged within four hours."
+        },
+        {
+          "party": "Elm",
+          "question": "Who keeps existing patent rights?",
+          "gold": 6,
+          "rank": 0,
+          "returned": false,
+          "correct": false,
+          "score": null,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Elm",
+          "question": "Are yearly fees paid up front?",
+          "gold": 7,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": "Annual fees must be paid in advance."
+        },
+        {
+          "party": "Elm",
+          "question": "What is the penalty for late invoices?",
+          "gold": 8,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": "Invoices overdue by 30 days incur a 2% penalty."
+        },
+        {
+          "party": "Delta",
+          "question": "Which pets are permitted?",
+          "gold": null,
+          "rank": 0,
+          "returned": false,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Delta",
+          "question": "What is the monthly rent amount?",
+          "gold": null,
+          "rank": 0,
+          "returned": true,
+          "correct": false,
+          "score": null,
+          "faithful": true,
+          "top": "The rent increases by three percent annually."
+        },
+        {
+          "party": "Delta",
+          "question": "What percentage of the deposit is refundable?",
+          "gold": null,
+          "rank": 0,
+          "returned": true,
+          "correct": false,
+          "score": null,
+          "faithful": true,
+          "top": "A deposit of two months rent is required before handover."
+        },
+        {
+          "party": "Elm",
+          "question": "Is support available in Spanish?",
+          "gold": null,
+          "rank": 0,
+          "returned": true,
+          "correct": false,
+          "score": null,
+          "faithful": true,
+          "top": "Customer support is available weekdays from 08:00 to 17:00 UTC."
+        },
+        {
+          "party": "Elm",
+          "question": "What is the hourly consulting rate?",
+          "gold": null,
+          "rank": 0,
+          "returned": false,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Elm",
+          "question": "How long is the warranty on parts?",
+          "gold": null,
+          "rank": 0,
+          "returned": false,
+          "correct": true,
+          "score": null,
+          "faithful": true,
+          "top": ""
+        }
+      ]
+    },
+    "agent": {
+      "total": 24,
+      "answers": 17,
+      "correct": 21,
+      "accuracy": 0.875,
+      "coverage": 0.7083,
+      "citation_accuracy": 0.8889,
+      "precision": 0.9412,
+      "recall_at_3": 0.8889,
+      "mrr": 0.8889,
+      "abstention": 0.8333,
+      "source_integrity": 1.0,
+      "calibration": {
+        "n": 17,
+        "bins": [
+          {
+            "n": 2,
+            "mean": 0.7595,
+            "accuracy": 1.0
+          },
+          {
+            "n": 15,
+            "mean": 0.9427,
+            "accuracy": 0.9333
+          }
+        ],
+        "brier": 0.0586,
+        "ece": 0.0366
+      },
+      "cases": [
+        {
+          "party": "Delta",
+          "question": "When is rent due?",
+          "gold": 0,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.957,
+          "faithful": true,
+          "top": "Rent shall be remitted no later than the tenth business day of each month."
+        },
+        {
+          "party": "Delta",
+          "question": "How are legal notices delivered?",
+          "gold": 1,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.939,
+          "faithful": true,
+          "top": "All notices must be sent by registered post to the property manager."
+        },
+        {
+          "party": "Delta",
+          "question": "How large is the security deposit?",
+          "gold": 2,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.809,
+          "faithful": true,
+          "top": "A deposit of two months rent is required before handover."
+        },
+        {
+          "party": "Delta",
+          "question": "Who pays to fix a broken window?",
+          "gold": 3,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.861,
+          "faithful": true,
+          "top": "The tenant must repair damage to windows and fixtures."
+        },
+        {
+          "party": "Delta",
+          "question": "When does the lease run out?",
+          "gold": 4,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.968,
+          "faithful": true,
+          "top": "This lease expires on 31 March 2029."
+        },
+        {
+          "party": "Delta",
+          "question": "Is subleasing allowed without consent?",
+          "gold": 5,
+          "rank": 0,
+          "returned": false,
+          "correct": false,
+          "score": 0,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Delta",
+          "question": "Who has to arrange fire insurance?",
+          "gold": 6,
+          "rank": 0,
+          "returned": false,
+          "correct": false,
+          "score": 0,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Delta",
+          "question": "How often does rent go up?",
+          "gold": 7,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.924,
+          "faithful": true,
+          "top": "The rent increases by three percent annually."
+        },
+        {
+          "party": "Delta",
+          "question": "Which court has jurisdiction?",
+          "gold": 8,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.768,
+          "faithful": true,
+          "top": "Disputes shall be decided by the courts of Victoria."
+        },
+        {
+          "party": "Elm",
+          "question": "How much can we recover?",
+          "gold": 0,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.751,
+          "faithful": true,
+          "top": "The maximum amount recoverable from Elm is EUR 42,000 in total."
+        },
+        {
+          "party": "Elm",
+          "question": "What hours can we reach support?",
+          "gold": 1,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.943,
+          "faithful": true,
+          "top": "Customer support is available weekdays from 08:00 to 17:00 UTC."
+        },
+        {
+          "party": "Elm",
+          "question": "What is the retention window for old files after cancellation?",
+          "gold": 2,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.98,
+          "faithful": true,
+          "top": "The processor must destroy archived files within 90 days after cancellation."
+        },
+        {
+          "party": "Elm",
+          "question": "Who approves milestones?",
+          "gold": 3,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.978,
+          "faithful": true,
+          "top": "Project milestones are subject to the written approval of the sponsor."
+        },
+        {
+          "party": "Elm",
+          "question": "Can we exit in case of bankruptcy?",
+          "gold": 4,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.974,
+          "faithful": true,
+          "top": "The parties may terminate immediately for insolvency."
+        },
+        {
+          "party": "Elm",
+          "question": "How fast must critical incidents be acknowledged?",
+          "gold": 5,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.98,
+          "faithful": true,
+          "top": "Critical incidents must be acknowledged within four hours."
+        },
+        {
+          "party": "Elm",
+          "question": "Who keeps existing patent rights?",
+          "gold": 6,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.971,
+          "faithful": true,
+          "top": "Both parties retain their pre-existing patents."
+        },
+        {
+          "party": "Elm",
+          "question": "Are yearly fees paid up front?",
+          "gold": 7,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.98,
+          "faithful": true,
+          "top": "Annual fees must be paid in advance."
+        },
+        {
+          "party": "Elm",
+          "question": "What is the penalty for late invoices?",
+          "gold": 8,
+          "rank": 1,
+          "returned": true,
+          "correct": true,
+          "score": 0.98,
+          "faithful": true,
+          "top": "Invoices overdue by 30 days incur a 2% penalty."
+        },
+        {
+          "party": "Delta",
+          "question": "Which pets are permitted?",
+          "gold": null,
+          "rank": 0,
+          "returned": false,
+          "correct": true,
+          "score": 0,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Delta",
+          "question": "What is the monthly rent amount?",
+          "gold": null,
+          "rank": 0,
+          "returned": true,
+          "correct": false,
+          "score": 0.897,
+          "faithful": true,
+          "top": "The rent increases by three percent annually."
+        },
+        {
+          "party": "Delta",
+          "question": "What percentage of the deposit is refundable?",
+          "gold": null,
+          "rank": 0,
+          "returned": false,
+          "correct": true,
+          "score": 0,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Elm",
+          "question": "Is support available in Spanish?",
+          "gold": null,
+          "rank": 0,
+          "returned": false,
+          "correct": true,
+          "score": 0,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Elm",
+          "question": "What is the hourly consulting rate?",
+          "gold": null,
+          "rank": 0,
+          "returned": false,
+          "correct": true,
+          "score": 0,
+          "faithful": true,
+          "top": ""
+        },
+        {
+          "party": "Elm",
+          "question": "How long is the warranty on parts?",
+          "gold": null,
+          "rank": 0,
+          "returned": false,
+          "correct": true,
+          "score": 0,
+          "faithful": true,
+          "top": ""
+        }
+      ]
+    }
+  },
+  "max_rss_kib_linux": 239116
+}

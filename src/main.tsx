@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
-import { useEffect, useState, useRef } from "react";
+import { lazy, Suspense, useEffect, useState, useRef } from "react";
 import {
+  ChartNoAxesCombined,
   LayoutDashboard,
   Files,
   CalendarDays,
@@ -35,18 +36,21 @@ import {
 import { Dashboard, Deadlines, RegisterTable } from "./Dashboard";
 import { History, Review } from "./Review";
 import { Assistant } from "./Assistant";
+import { TaskList, Playbook } from "./Workflow";
 import { Editor } from "./Editor";
 import "./style.css";
+const Evaluation = lazy(() => import("./Evaluation"));
 const pages = [
   "Overview",
   "Agreements",
   "Review queue",
   "Deadlines",
-  "Ask assistant",
+  "AI agent",
   "Precedents",
   "Playbook",
   "System activity",
   "User guide",
+  "Evaluation",
 ];
 const icons = [
   LayoutDashboard,
@@ -58,17 +62,19 @@ const icons = [
   BookOpenText,
   ShieldCheck,
   CircleHelp,
+  ChartNoAxesCombined,
 ];
 const captions = [
   "Monitor your agreement portfolio and upcoming deadlines.",
   "Search and manage your accessible records.",
   "Follow up on open tasks and agreements under review.",
   "Track actions, renewal notices and expiry dates.",
-  "Find answers with document and version references.",
+  "Search, compare and review agreements with verifiable sources.",
   "Review negotiation outcomes and exceptions before reuse.",
-  "Illustrative positions v1 · Unverified · No approved company policy supplied.",
+  "Review the positions used in agreement checks and drafting.",
   "Authentication and retrieval events. No access to agreement content.",
-  "Contract Intelligence Hub · Local prototype",
+  "Contract Intelligence Hub · MVP",
+  "Compare the local AI agent with the keyword and concept baseline.",
 ];
 function App() {
   const [session, setSession] = useState<Session>(),
@@ -194,8 +200,16 @@ function App() {
       </div>
     );
   const [name, role] = session.roles[user];
-  const pending = rows.filter((c) => c.status === "Under Review" || c.action);
-  const due = reminders(rows).filter((r) => days(r.date) <= 7).length;
+  const pending = rows.filter(
+    (c) =>
+      c.status === "Under Review" ||
+      c.action ||
+      data?.tasks.some((t) => t.record === c.id && !t.done),
+  );
+  const tasks = data!.tasks;
+  const due =
+    tasks.filter((t) => !t.done && days(t.due) <= 7).length +
+    reminders(rows).filter((r) => days(r.date) <= 7).length;
   function show(c: Agreement, r?: Result) {
     open(c);
     highlight(r);
@@ -261,6 +275,7 @@ function App() {
           )}
         </nav>
         <div className="bottom">
+          {link(9)}
           {link(8)}
           <button className="profile" onClick={() => pop("Account")}>
             <i className="avatar">{initials(name)}</i>
@@ -291,6 +306,7 @@ function App() {
           <span className="crumb">Workspace</span>
           <ChevronRight />
           <strong>{pages[page]}</strong>
+          {session.demo && <span className="demo-tag">Demo workspace</span>}
           {user !== "admin" && (
             <form
               className="search"
@@ -350,7 +366,7 @@ function App() {
                   {[0, 1].includes(page) && reader && (
                     <button onClick={() => go(4)}>
                       <Sparkles />
-                      Ask assistant
+                      AI agent
                     </button>
                   )}
                   {[0, 1].includes(page) && create}
@@ -373,6 +389,19 @@ function App() {
                   go={(f) => go(1, f)}
                 />
               )}
+              {(page === 2 || page === 3) && (
+                <TaskList
+                  rows={rows}
+                  show={(r) =>
+                    show(
+                      rows.find((c) => c.id === r.id)!,
+                      r,
+                    )
+                  }
+                  items={page === 2 ? tasks : tasks.filter((t) => !t.done)}
+                  reload={reload}
+                />
+              )}
               {page === 2 && (
                 <div className="hint">
                   {pending.filter(overdue).length} overdue actions · Open a
@@ -391,20 +420,23 @@ function App() {
               )}
               {page === 3 && <Deadlines rows={rows} open={show} />}
 
-              {page === 6 && (
-                <section className="stack">
-                  {Object.entries(data!.book).map(([k, v]) => (
-                    <article className="finding" key={k}>
-                      <b>{k}</b>
-                      <p>{v}</p>
-                    </article>
-                  ))}
-                </section>
+              {page === 6 && data?.policy && (
+                <Playbook
+                  key={data.policy.version}
+                  policy={data.policy}
+                  allowed={user === "legal"}
+                  reload={reload}
+                />
               )}
               {page === 7 && (
                 <section>
                   <History events={data!.events} />
                 </section>
+              )}
+              {page === 9 && (
+                <Suspense fallback={<p>Reading benchmark report…</p>}>
+                  <Evaluation />
+                </Suspense>
               )}
               {page === 8 && (
                 <section className="stack">
@@ -421,10 +453,10 @@ function App() {
                   </p>
                   <h3>Find evidence</h3>
                   <p>
-                    Search the register for metadata. Ask assistant searches
-                    source text. Select a result or review passage to see the
-                    original wording. Confirm all dates, interpretations and
-                    flagged terms manually.
+                    Search the register for metadata. AI agent searches source
+                    text. Select a result or review passage to see the original
+                    wording. Confirm all dates, interpretations and flagged
+                    terms manually.
                   </p>
                   <h3>Review and decide</h3>
                   <p>
@@ -440,6 +472,7 @@ function App() {
           <div hidden={page !== 4 || !!record}>
             {reader && (
               <Assistant
+                reload={reload}
                 rows={rows}
                 show={(r) =>
                   show(
@@ -485,6 +518,8 @@ function App() {
             <Editor
               key={modal}
               user={user}
+              policy={data?.policy?.version}
+              law={data?.book["Governing law"]}
               draft={modal === "Draft agreement"}
               done={(c) => {
                 reload();

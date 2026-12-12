@@ -3,12 +3,14 @@ import json
 import os
 import sqlite3
 import uuid
+import threading
 from contextlib import contextmanager
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from fastapi import HTTPException
 
+from . import semantic
 from .intelligence import passages, tokens, topics, BOOK
 
 ROLES = {
@@ -42,18 +44,31 @@ def now():
     return datetime.now(UTC).isoformat()
 
 
+_writes = threading.Lock()
+
+
 @contextmanager
 def database(write=False):
-    path = Path(os.getenv("CIH_DB", ".data/hub.sqlite"))
+    demo = os.getenv("CIH_DEMO") == "1"
+    path = Path(
+        os.getenv("CIH_DB", ".data/demo.sqlite" if demo else ".data/pilot.sqlite")
+    )
     path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path, timeout=10)
     db.row_factory = sqlite3.Row
+    if write:
+        _writes.acquire()
     try:
+        if write:
+            db.execute("PRAGMA journal_mode=WAL")
+            db.execute("PRAGMA synchronous=FULL")
         with db:
             db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
             yield db
     finally:
         db.close()
+        if write:
+            _writes.release()
 
 
 def event(db, id, user, action, detail=""):
@@ -63,7 +78,7 @@ def event(db, id, user, action, detail=""):
     )
 
 
-def save(db, c, user, action, detail="", file=None):
+def save(db, c, user, action, detail="", file=None, vectors=None):
     c["updated"] = now()
     c["rev"] = c.get("rev", 0) + 1
     if file:
@@ -84,6 +99,14 @@ def save(db, c, user, action, detail="", file=None):
                 ROLES[user][0],
             ),
         )
+        if vectors is not None:
+            db.executemany(
+                "INSERT INTO embeddings VALUES (?,?,?,?,?)",
+                [
+                    (c["id"], c["version"], p["page"], p["section"], vec)
+                    for p, vec in zip(passages(pages), vectors, strict=True)
+                ],
+            )
         db.executemany(
             "INSERT INTO chunks VALUES(?,?,?,?,?)",
             [
@@ -170,6 +193,9 @@ def init():
         )
         db.execute("CREATE TABLE IF NOT EXISTS chunks(id,version,page,section,quote)")
         db.execute("CREATE INDEX IF NOT EXISTS source ON chunks(id,version)")
+        db.execute(
+            "CREATE INDEX IF NOT EXISTS citation ON chunks(id,version,page,section)"
+        )
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='search'").fetchone():
             db.execute(
                 "CREATE VIRTUAL TABLE search USING fts5(quote,content='chunks',content_rowid='rowid')"
@@ -180,10 +206,36 @@ def init():
             )
         db.execute("CREATE TABLE IF NOT EXISTS events(id,created,actor,action,detail)")
         db.execute("CREATE INDEX IF NOT EXISTS history ON events(id)")
-        if not db.execute("SELECT 1 FROM records LIMIT 1").fetchone() and not os.getenv(
-            "CIH_EMPTY"
+        db.execute("CREATE TABLE IF NOT EXISTS environment(mode TEXT NOT NULL)")
+        mode = "demo" if os.getenv("CIH_DEMO") == "1" else "pilot"
+        existing = db.execute("SELECT mode FROM environment").fetchone()
+        if existing and existing[0] != mode:
+            raise RuntimeError("Demo and pilot databases must be separate.")
+        if not existing:
+            if (
+                mode == "demo"
+                and db.execute("SELECT 1 FROM records LIMIT 1").fetchone()
+            ):
+                raise RuntimeError(
+                    "Do not use an unmarked existing database in demo mode."
+                )
+            db.execute("INSERT INTO environment VALUES(?)", (mode,))
+        if (
+            mode == "demo"
+            and not db.execute("SELECT 1 FROM records LIMIT 1").fetchone()
+            and not os.getenv("CIH_EMPTY")
         ):
             seed(db)
+        semantic.index(db)
+        db.execute("""CREATE TABLE IF NOT EXISTS runs(
+          token TEXT PRIMARY KEY,account TEXT,record TEXT,rev INTEGER,created REAL,tool TEXT,
+          proposal TEXT,feedback INTEGER,consumed INTEGER DEFAULT 0)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS tasks(
+          key TEXT PRIMARY KEY, record TEXT,version INTEGER,owner TEXT, due TEXT,
+          title TEXT,page INTEGER,section TEXT,done INTEGER DEFAULT 0)""")
+        db.execute("CREATE INDEX IF NOT EXISTS work ON tasks(record,due)")
+        db.execute("""CREATE TABLE IF NOT EXISTS policy(
+          version INTEGER PRIMARY KEY, body TEXT, evidence TEXT, author TEXT, created TEXT)""")
 
 
 def seed(db):

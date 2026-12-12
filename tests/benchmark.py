@@ -10,7 +10,13 @@ from api.main import app
 
 with (
     tempfile.TemporaryDirectory() as tmp,
-    patch.dict(os.environ, CIH_DB=tmp + "/bench.db", CIH_EMPTY="", CIH_OLLAMA_MODEL=""),
+    patch.dict(
+        os.environ,
+        CIH_DB=tmp + "/bench.db",
+        CIH_DEMO="1",
+        CIH_EMPTY="",
+        CIH_OLLAMA_MODEL="",
+    ),
     patch("api.main.credentials", {}),
     TestClient(app, headers={"X-Hub": "1"}) as c,
 ):

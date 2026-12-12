@@ -1,5 +1,6 @@
 """Local, bounded file extraction. Never execute document content."""
 
+import os
 import csv
 import re
 import subprocess
@@ -87,7 +88,23 @@ def docx(data):
 def extract(name, data):
     if not data or len(data) > LIMIT:
         raise HTTPException(413, "Choose a nonempty file up to 10 MB.")
-    ext = Path(name).suffix.lower()
+    if os.getenv("CIH_SCAN"):
+        if os.getenv("CIH_SCAN") != "clamav":
+            raise HTTPException(503, "Unknown malware scanner configuration.")
+        try:
+            result = subprocess.run(
+                ["clamscan", "--no-summary", "-"],
+                input=data,
+                capture_output=True,
+                timeout=45,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            raise HTTPException(503, "Malware scanning unavailable.")
+        if result.returncode == 1:
+            raise HTTPException(422, "File rejected by malware scanner.")
+        if result.returncode != 0:
+            raise HTTPException(503, "Malware scan failed.")
+    ext = Path(name or "").suffix.lower()
     try:
         if ext == ".pdf" and data.startswith(b"%PDF-"):
             pages = pdf(data)
@@ -98,7 +115,7 @@ def extract(name, data):
         else:
             raise ValueError("Use a valid PDF, DOCX or UTF-8 TXT file.")
         text = "\n".join(p["text"] for p in pages)
-        if not text.strip() or len(text) > 400000:
+        if not text.strip() or len(text) > 400000 or text.count("\n") > 12000:
             raise ValueError("No readable text or over 400,000 characters.")
         return pages
     except (FileNotFoundError, subprocess.TimeoutExpired):

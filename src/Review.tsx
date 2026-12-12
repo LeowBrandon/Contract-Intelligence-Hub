@@ -102,6 +102,9 @@ export function Review({
     );
   if (!detail) return <p>{error || "Loading…"}</p>;
   const { analysis, version, versions, pages, record: c } = detail;
+  const policyName = data.policy?.version
+    ? "Approved v" + data.policy.version
+    : "Unverified sample";
   const current = version === c.version;
   async function save(body: object, versionFile = false) {
     wait(true);
@@ -273,7 +276,8 @@ export function Review({
               <>
                 <h3>{analysis.flags.length} review flags</h3>
                 <small>
-                  Illustrative playbook v1 · Unverified · Check against original
+                  {data.policy ? policyName : "Rule-based checks"} · Check
+                  against original
                 </small>
                 {analysis.flags.map((p, i) => (
                   <article className="finding" key={i}>
@@ -285,7 +289,7 @@ export function Review({
                     {cite(p)}
                     {data.book[p.topic] && (
                       <div className="hint">
-                        Sample fallback · {data.book[p.topic]}
+                        {policyName} · {data.book[p.topic]}
                       </div>
                     )}
                     {canEdit && current && (
@@ -295,7 +299,9 @@ export function Review({
                           write(
                             "Proposed amendment · " +
                               p.topic +
-                              " · sample v1: " +
+                              " · " +
+                              policyName +
+                              " · " +
                               data.book[p.topic] +
                               " Reason: " +
                               p.reason +
@@ -372,7 +378,9 @@ export function Review({
                       </strong>
                       {cite(p)}
                       {data.book[p.topic] && (
-                        <p>Sample v1 · {data.book[p.topic]}</p>
+                        <p>
+                          {policyName} · {data.book[p.topic]}
+                        </p>
                       )}
                       {other && (
                         <div className="hint">

@@ -47,6 +47,8 @@ export type Log = {
   detail: string;
 };
 export type Register = {
+  policy: Policy | null;
+  tasks: Task[];
   records: Agreement[];
   events: Log[];
   book: Record<string, string>;
@@ -138,3 +140,23 @@ export function reminders(rows: Agreement[]) {
     ])
     .sort((a, b) => a.date.localeCompare(b.date));
 }
+
+export type Policy = {
+  version: number;
+  body: Record<string, string>;
+  evidence: string;
+  author: string;
+  created: string;
+};
+export type Task = {
+  key: string;
+  record: string;
+  version: number;
+  due: string;
+  owner: string;
+  title: string;
+  page: number;
+  section: string;
+  quote: string;
+  done: number;
+};

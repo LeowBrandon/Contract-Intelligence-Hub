@@ -1155,3 +1155,278 @@ mark {
     font-size: 13px;
   }
 }
+.agent-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 31%);
+  gap: 22px;
+  align-items: start;
+}
+.agent-grid .stack {
+  gap: 16px;
+}
+.agent-grid h3 small {
+  display: inline;
+  margin-left: 8px;
+}
+.agent-grid .ask textarea {
+  min-height: 108px;
+  padding: 18px 56px 18px 16px;
+  font-size: 15px;
+  background: #fcfdfd;
+}
+.agent-grid .ask button {
+  padding: 9px;
+  bottom: 16px;
+  right: 14px;
+}
+.agent-grid .switch {
+  display: flex;
+  border-radius: 9px;
+  background: #edf1f5;
+  padding: 3px;
+}
+.switch button {
+  padding: 7px 11px;
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+  color: #526477;
+}
+.switch .on {
+  color: var(--teal);
+  background: white;
+  box-shadow: 0 1px 3px #14213418;
+}
+.switch svg,
+.chip svg,
+.confidence svg,
+.runinfo small svg {
+  width: 15px;
+  height: 15px;
+}
+.agent-grid select {
+  font-size: 13px;
+  padding: 9px;
+  max-width: 100%;
+}
+.agent-grid .composer select {
+  max-width: 52%;
+}
+.agent-grid .chip {
+  font-size: 12px;
+  padding: 7px 11px;
+  color: #405569;
+  border-color: #e0e6ef;
+  border-radius: 20px;
+}
+.agent-grid .chip:hover {
+  border-color: #079982;
+}
+.chip svg,
+.agent-grid h3 svg,
+.agent-grid .result svg,
+.runinfo small svg {
+  color: var(--teal);
+}
+.response .answer {
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: -0.2px;
+  margin: 1px 0 4px;
+}
+.response .result {
+  background: #f8fafc;
+  border-color: #dce5ea;
+  line-height: 1.6;
+}
+.response .result:hover {
+  background: #f3faf8;
+  border-color: #5dbcaa;
+}
+.response blockquote {
+  border-left: 3px solid #79c8bb;
+  padding-left: 10px;
+  color: #3f5464;
+}
+.confidence,
+.demo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #05715e;
+  background: #e3f6ef;
+  border-radius: 22px;
+  font-size: 12px;
+  font-weight: 560;
+  padding: 6px 10px;
+}
+.confidence i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.confidence i:after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+}
+.demo-tag {
+  font-size: 11px;
+  padding: 4px 9px;
+  color: #52627a;
+  background: #f2f5fa;
+}
+.step {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  font-size: 13px;
+}
+.step > div {
+  margin-bottom: 18px;
+}
+.step small {
+  margin-top: 4px;
+}
+.step:not(:last-child):before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 22px;
+  bottom: -3px;
+  border-left: 1px solid #aedfd5;
+}
+.step i {
+  font-style: normal;
+  background: #e1f6f1;
+  color: var(--teal);
+  height: 23px;
+  width: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+.step svg {
+  width: 14px;
+  height: 14px;
+}
+.step:last-child > div {
+  margin-bottom: 0;
+}
+.runinfo > small {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.task-list {
+  margin-bottom: 16px;
+}
+.task-list .name {
+  justify-content: flex-start;
+}
+.task-list .row {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+@media (max-width: 1100px) {
+  .agent-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo-tag {
+    display: none;
+  }
+  .agent-grid .composer select {
+    max-width: 100%;
+  }
+}
+@media (max-width: 740px) {
+  .agent-grid section {
+    padding: 16px;
+  }
+  .agent-grid .chip {
+    font-size: 11px;
+    padding: 8px;
+  }
+  .agent-grid .composer select {
+    width: 100%;
+  }
+}
+.benchmarks .stats,
+.benchmarks .panels {
+  margin: 0;
+}
+.benchmarks .stats section {
+  padding: 17px;
+}
+.benchmarks .stats strong,
+.perf {
+  font-size: 13px;
+}
+.benchmarks .switch {
+  display: flex;
+  border-radius: 9px;
+  background: #e9eef4;
+  padding: 4px;
+}
+.benchmarks .legend {
+  margin-top: 0;
+}
+.benchmarks .baseline:before,
+.bars .flex:nth-child(2) .track div {
+  background: #98aecb;
+}
+.bars {
+  display: grid;
+  grid-template-columns: 135px minmax(0, 1fr);
+  align-items: center;
+  font-size: 13px;
+  gap: 15px;
+}
+.track {
+  height: 8px;
+  flex: 1;
+  background: #edf2f6;
+  border-radius: 6px;
+}
+.track div {
+  background: #029686;
+  height: 100%;
+  border-radius: 6px;
+}
+.bars small {
+  width: 49px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.perf {
+  padding: 15px;
+  border-radius: 10px;
+  background: #f6f9fb;
+}
+.perf .row {
+  margin-top: 10px;
+}
+@media (max-width: 740px) {
+  .bars {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 5px;
+  }
+  .benchmarks .stats section {
+    padding: 12px;
+  }
+  .benchmarks .stats strong {
+    font-size: 11px;
+  }
+  .benchmarks .switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .benchmarks .switch button {
+    font-size: 11px;
+  }
+}

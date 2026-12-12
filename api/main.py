@@ -1,4 +1,6 @@
 import json
+from threading import Lock
+from collections import deque
 import os
 import secrets
 import time
@@ -13,7 +15,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from .intake import LIMIT, extract, fields
-from .intelligence import BOOK, analyze, answer
+from .intelligence import analyze, answer, passages
+from . import semantic, workflow
 from .storage import (
     LABELS,
     ROLES,
@@ -31,13 +34,41 @@ from .storage import (
 
 @asynccontextmanager
 async def lifespan(app):
+    if not credentials and not demo():
+        raise RuntimeError(
+            "Configure CIH_PASSWORDS or explicitly set CIH_DEMO=1 for synthetic data."
+        )
+    if credentials and os.getenv("CIH_DEMO") == "1":
+        raise RuntimeError("Choose one authentication mode.")
+    if credentials and (
+        not isinstance(credentials, dict)
+        or any(
+            k not in ROLES or not isinstance(v, str) or len(v) < 12
+            for k, v in credentials.items()
+        )
+    ):
+        raise RuntimeError(
+            "Each enabled role requires a password of 12 or more characters."
+        )
+    semantic.load()
     init()
-    yield
+    sessions.clear()
+    attempts.clear()
+    try:
+        yield
+    finally:
+        sessions.clear()
 
 
 app = FastAPI(lifespan=lifespan)
 sessions = {}
+attempts = {}
+_auth_lock = Lock()
 credentials = json.loads(os.environ.get("CIH_PASSWORDS", "{}"))
+
+
+def demo():
+    return os.getenv("CIH_DEMO") == "1" and not credentials
 
 
 @app.middleware("http")
@@ -60,6 +91,8 @@ async def protect(request: Request, call_next):
     r = await call_next(request)
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["X-Frame-Options"] = "DENY"
+    r.headers["Referrer-Policy"] = "no-referrer"
+    r.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     if request.url.path.startswith("/api/"):
         r.headers["Cache-Control"] = "no-store"
     return r
@@ -78,14 +111,24 @@ def session(request: Request):
         user = identity(request)
     except HTTPException:
         user = ""
-    return dict(user=user, roles=ROLES, demo=not credentials)
+    return dict(user=user, roles=ROLES, demo=demo())
 
 
 @app.post("/api/login")
 def login(body: dict, response: Response, request: Request):
     user = body.get("user")
+    if not demo():
+        address = request.client.host if request.client else "unknown"
+        with _auth_lock:
+            timestamps = attempts.setdefault(address, deque())
+            while timestamps and timestamps[0] < time.monotonic() - 60:
+                timestamps.popleft()
+            if len(timestamps) >= 10:
+                raise HTTPException(429, "Too many attempts. Try again in a minute.")
+            timestamps.append(time.monotonic())
     if (
-        not isinstance(user, str)
+        (not demo() and not credentials)
+        or not isinstance(user, str)
         or user not in ROLES
         or (
             credentials
@@ -98,6 +141,12 @@ def login(body: dict, response: Response, request: Request):
         )
     ):
         raise HTTPException(401, "Check your account and password.")
+    if not demo():
+        with _auth_lock:
+            attempts.pop(address, None)
+    for k, (_, expiry) in list(sessions.items()):
+        if expiry < time.time():
+            sessions.pop(k, None)
     sessions.pop(request.cookies.get("hub"), None)
     token = secrets.token_urlsafe()
     sessions[token] = (user, time.time() + 28800)
@@ -204,9 +253,9 @@ def register(user=Depends(identity)):
         return dict(
             records=sorted(rows, key=lambda c: c["updated"], reverse=True),
             events=events,
-            book={k: v[1] for k, v in BOOK.items()}
-            if user in ["legal", "owner"]
-            else {},
+            tasks=workflow.tasks(db, user),
+            policy=workflow.policy(db) if user in ["legal", "owner"] else None,
+            book=workflow.policy(db)["body"] if user in ["legal", "owner"] else {},
         )
 
 
@@ -222,6 +271,13 @@ def preview(file: UploadFile, user=Depends(identity)):
     )
 
 
+def build_index(pages):
+    segments = list(passages(pages))
+    if len(segments) > 5000:
+        raise HTTPException(422, "Split this file into fewer than 5,000 passages.")
+    return semantic.prepare(segments)
+
+
 @app.post("/api/create")
 def create(
     metadata: str = Form(),
@@ -235,7 +291,20 @@ def create(
     except ValueError:
         raise HTTPException(422, "Check the required registration fields.")
     c = validate(meta, user)
+    if template and user not in ["legal", "owner"]:
+        raise HTTPException(403, "Drafting not permitted.")
     if template:
+        with database() as db:
+            rules = workflow.policy(db)
+        if not rules["version"] and not demo():
+            raise HTTPException(
+                409, "Legal must approve playbook language before drafting."
+            )
+        source = (
+            f"Approved playbook v{rules['version']}"
+            if rules["version"]
+            else "Sample v1 · Unverified"
+        )
         if (
             template not in ["Services", "NDA"]
             or not scope.strip()
@@ -247,7 +316,7 @@ def create(
             if template == "NDA"
             else ["Payment", "Liability", "Termination", "Renewal", "Governing law"]
         )
-        text = f"""DRAFT FOR REVIEW · Sample {template} v1 · Unverified
+        text = f"""DRAFT FOR REVIEW · {template} · {source}
 {meta.title}
 Counterparty: {meta.party}
 Effective date: {meta.start or "[insert date]"}
@@ -255,16 +324,17 @@ Expiry date: {meta.end or "[insert date]"}
 Contract value: {meta.value or "[insert value]"}
 
 Scope: {scope}
-""" + "\n".join(f"{k}: {BOOK[k][1]}" for k in terms)
+""" + "\n".join(f"{k}: {rules['body'][k]}" for k in terms)
         data = text.encode()
         name = "review-draft.txt"
-        c.update(law="Malaysia", kind=template)
+        c.update(law=rules["body"]["Governing law"][:250], kind=template)
     elif file:
-        name = Path(file.filename).name
+        name = Path(file.filename or "").name
         data = file.file.read(LIMIT + 1)
     else:
         raise HTTPException(422, "Attach a source.")
     pages = extract(name, data)
+    vectors = build_index(pages)
     c.update(
         id=uuid.uuid4().hex,
         created=now(),
@@ -275,12 +345,15 @@ Scope: {scope}
         sample=False,
     )
     with database(True) as db:
+        if template and workflow.policy(db)["version"] != rules["version"]:
+            raise HTTPException(409, "Policy changed. Reload the template.")
         return save(
             db,
             c,
             user,
-            "Generated draft" if template else "Registered",
+            "Generated draft · " + source if template else "Registered",
             file=(name, data, pages),
+            vectors=vectors,
         )
 
 
@@ -354,7 +427,7 @@ def detail(id: str, v: int = 0, user=Depends(identity)):
             versions=versions,
             events=events,
             pages=json.loads(row[0]),
-            analysis=analyze(source, c["kind"]),
+            analysis=analyze(source, c["kind"], workflow.policy(db)["body"]),
             version=version,
         )
 
@@ -385,15 +458,21 @@ def replace(id: str, file: UploadFile, rev: int = Form(), user=Depends(identity)
     can_edit(user)
     with database() as db:
         get(db, id, user)
-    name = Path(file.filename).name
+    name = Path(file.filename or "").name
     data = file.file.read(LIMIT + 1)
     pages = extract(name, data)
+    vectors = build_index(pages)
     with database(True) as db:
         c = get(db, id, user)
         version_check(c, rev)
         c.update(status="Draft", signed=False, precedent="Unverified", context="")
         return save(
-            db, c, user, "New source · approval reset", file=(name, data, pages)
+            db,
+            c,
+            user,
+            "New source · approval reset",
+            file=(name, data, pages),
+            vectors=vectors,
         )
 
 
@@ -425,6 +504,12 @@ def change(id: str, body: Change, user=Depends(identity)):
                 raise HTTPException(
                     409, "Upload a new version before changing approved terms."
                 )
+            if (
+                user == "owner"
+                and c["classification"] == "Confidential"
+                and data["classification"] != "Confidential"
+            ):
+                raise HTTPException(403, "Only Legal can reduce confidentiality.")
             c.update(data)
             action = "Edited " + ", ".join(changed)
         elif body.status:
@@ -439,6 +524,14 @@ def change(id: str, body: Change, user=Depends(identity)):
                 ["Archived"] if c["status"] != "Archived" else []
             ):
                 raise HTTPException(422, "Invalid transition.")
+            if (
+                target in ["Approved", "Signed/Active"]
+                and not demo()
+                and not workflow.policy(db)["version"]
+            ):
+                raise HTTPException(
+                    409, "Approve the playbook before approving agreements."
+                )
             if target != "Under Review" and user != "legal":
                 raise HTTPException(403, "Legal review required.")
             if (
@@ -467,6 +560,65 @@ def change(id: str, body: Change, user=Depends(identity)):
         elif not note:
             raise HTTPException(422, "Enter a comment.")
         return save(db, c, user, action, note)
+
+
+@app.post("/api/agent")
+def agent(goal: workflow.Goal, user=Depends(identity)):
+    return workflow.run(user, goal)
+
+
+@app.post("/api/agent/{token}/confirm")
+def confirm_task(token: str, body: workflow.Confirmation, user=Depends(identity)):
+    can_edit(user)
+    return workflow.confirm(user, token, body)
+
+
+@app.post("/api/agent/{token}/feedback")
+def feedback(token: str, body: dict, user=Depends(identity)):
+    if type(body.get("helpful")) != bool:
+        raise HTTPException(422, "Choose helpful or unhelpful.")
+    with database(True) as db:
+        if not db.execute(
+            "UPDATE runs SET feedback=? WHERE token=? AND account=? AND feedback IS NULL",
+            (int(body["helpful"]), token, user),
+        ).rowcount:
+            raise HTTPException(404, "Rating unavailable.")
+        event(
+            db,
+            "",
+            user,
+            "Agent feedback",
+            "Helpful" if body["helpful"] else "Needs work",
+        )
+    return {"saved": True}
+
+
+@app.post("/api/tasks/{key}/complete")
+def finish(key: str, user=Depends(identity)):
+    can_edit(user)
+    return workflow.complete(user, key)
+
+
+@app.post("/api/policy")
+def publish(body: workflow.Policy, user=Depends(identity)):
+    return workflow.publish(user, body)
+
+
+@app.get("/api/policy")
+def policies(user=Depends(identity)):
+    can_edit(user)
+    with database() as db:
+        return [
+            {**dict(r), "body": json.loads(r["body"])}
+            for r in db.execute("SELECT * FROM policy ORDER BY version DESC")
+        ]
+
+
+@app.get("/api/health")
+def health():
+    with database() as db:
+        db.execute("SELECT 1 FROM records LIMIT 1")
+    return {"ready": True, "encoder": semantic.MODEL}
 
 
 if Path("dist").is_dir():
